@@ -18,13 +18,14 @@ Typeface is **JetBrainsMonoNL Nerd Font Mono** (no ligatures) on every surface.
 This repo is the static product/docs site.
 
 - **GitHub:** https://github.com/VeigaPunk/burnerchrome
-- **GitHub Pages:** enable once under Settings → Pages → Source: **GitHub Actions**, then the workflow publishes https://veigapunk.github.io/burnerchrome/
-- **Vercel:** import this repo in the Vercel dashboard (static; `vercel.json` included). The connector created `burnerchrome` / `burnerchrome-pages` on the team; production deploys need a member with deploy permission.
+- **Live:** https://burnerchrome-pages.vercel.app (Vercel project `burnerchrome-pages`, static, configured by `vercel.json`). Production deploys need a team member with deploy permission.
+- **GitHub Pages:** not enabled, so nothing is published there and the `Deploy GitHub Pages` workflow skips its deploy job. An admin can enable it under Settings → Pages → Source: **GitHub Actions** and run the workflow again. Pages does not read `vercel.json`, so a copy there would have no Content-Security-Policy.
 
 ### Assets
 
-- Pages load ~10 KB Latin subsets (`fonts/jbmono-nl-latin-*.woff2`). The full Nerd Font files load only when a page uses a glyph outside the subset. Fonts are cached as immutable, so give a regenerated subset a new file name.
+- Pages load ~10 KB Latin subsets (`fonts/jbmono-nl-latin-*.woff2`). The full Nerd Font files load only when a page uses a glyph outside the subset. Fonts are cached as immutable, so give a regenerated subset a new file name. All of them are subsets of JetBrainsMonoNL Nerd Font Mono from Nerd Fonts 3.4.0, under the licence in `fonts/OFL.txt`.
 - `vercel.json` sends a strict Content-Security-Policy: no inline scripts, inline styles or third-party assets. Style with classes in `assets/styles.css`.
+- Check the markup with `npx html-validate '**/*.html'`.
 
 ## Why not Playwright?
 
