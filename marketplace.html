@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DS4CC marketplace — Musketeer family</title>
   <meta name="description" content="DS4CC is the public plugin catalog for Grok Build, Codex, Kimi Code CLI, and OpenCode. The Musketeer family ships there as four plugins." />
+  <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0b" />
   <link rel="canonical" href="https://burnerchrome-pages.vercel.app/marketplace" />
   <meta property="og:type" content="website" />
@@ -21,10 +22,10 @@
   <meta name="twitter:description" content="DS4CC is the public plugin catalog for Grok Build, Codex, Kimi Code CLI, and OpenCode. The Musketeer family ships there as four plugins." />
   <meta name="twitter:image" content="https://burnerchrome-pages.vercel.app/assets/og.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preload" href="fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/JetBrainsMonoNLNerdFontMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="preload" href="fonts/jbmono-nl-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/jbmono-nl-latin-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/styles.css?v=2" />
+  <script src="assets/app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -36,61 +37,61 @@
         </svg>
         <span>Musketeer</span>
       </a>
-      <nav class="desk" aria-label="Primary"><a class="" href="family">Family</a>
-          <a class="" href="install">Install</a>
-          <a class="" href="burner">Burner Chrome</a>
-          <a class="" href="compare">Vs Playwright</a>
-          <a class="on" aria-current="page" href="marketplace">DS4CC</a></nav>
-      <button class="burger" type="button" data-burger aria-expanded="false" aria-label="Open menu">☰</button>
-    </div>
-    <nav class="mob" data-mob aria-label="Mobile"><a href="family">Family</a>
+      <nav class="desk" aria-label="Primary"><a href="family">Family</a>
           <a href="install">Install</a>
           <a href="burner">Burner Chrome</a>
           <a href="compare">Vs Playwright</a>
-          <a href="marketplace">DS4CC</a></nav>
+          <a aria-current="page" href="marketplace">DS4CC</a></nav>
+      <button class="burger" type="button" data-burger aria-controls="menu" aria-expanded="false" aria-label="Open menu">☰</button>
+    </div>
+    <nav class="mob" id="menu" data-mob aria-label="Mobile"><a href="family">Family</a>
+          <a href="install">Install</a>
+          <a href="burner">Burner Chrome</a>
+          <a href="compare">Vs Playwright</a>
+          <a aria-current="page" href="marketplace">DS4CC</a></nav>
   </header>
   <main id="content">
     <article class="wrap">
       <p class="eyebrow">DS4CC</p>
       <h1 class="hero">The family is four plugins in a 20-plugin marketplace.</h1>
       <p class="lede"><a class="u" href="https://ds4cc.com">ds4cc.com</a> / <a class="u" href="https://github.com/VeigaPunk/ds4cc-marketplace">VeigaPunk/ds4cc-marketplace</a> is the public catalog for Grok Build, Codex, Kimi Code CLI, and OpenCode. The Musketeer adapters ship there as <span class="badge">the-musketeer</span> <span class="badge">the-puppeteer</span> <span class="badge">the-almanacker</span> <span class="badge">the-kimiraikoner</span>.</p>
-      <div style="margin-top:2rem"><div class="copy">
-  <div class="copyhead"><span>register + family</span><button type="button" aria-live="polite" data-copy="mkt-reg">Copy</button></div>
+      <div class="mt-8"><div class="copy">
+  <div class="copyhead"><span>register + family</span><button type="button" aria-live="polite" data-copy="mkt-reg">Copy<span class="vh"> register + family</span></button></div>
   <pre><code id="mkt-reg">grok plugin marketplace add VeigaPunk/ds4cc-marketplace
 for p in the-musketeer the-puppeteer the-almanacker the-kimiraikoner; do
   grok plugin install &quot;$p&quot; --trust &amp;&amp; grok plugin enable &quot;$p&quot;
 done</code></pre>
 </div></div>
-      <section class="grid2" style="margin-top:3.5rem">
+      <section class="grid2 mt-14">
         <div class="card pad">
           <h2 class="md">What a plugin is</h2>
-          <p class="sm muted" style="margin-top:0.5rem">Skills and agent specs the host CLI can load. Validated by a Rust binary. Actionable SKILL.md only — docs-only payloads are rejected. This is not a substitute for musketeer-chrome or the host CLIs in the four public repos.</p>
+          <p class="sm muted mt-2">Skills and agent specs the host CLI can load. Validated by a Rust binary. Actionable SKILL.md only — docs-only payloads are rejected. This is not a substitute for musketeer-chrome or the host CLIs in the four public repos.</p>
         </div>
         <div class="card pad">
           <h2 class="md">Spelling that matters</h2>
-          <p class="sm muted" style="margin-top:0.5rem">Product and GitHub repo: the-kimiraikkoner (double k). Marketplace disk slug: the-kimiraikoner. grok plugin install uses the disk slug. The CLI binary is never named kimi.</p>
+          <p class="sm muted mt-2">Product and GitHub repo: the-kimiraikkoner (double k). Marketplace disk slug: the-kimiraikoner. grok plugin install uses the disk slug. The CLI binary is never named kimi.</p>
         </div>
       </section>
-      <section style="margin-top:3.5rem">
+      <section class="mt-14">
         <h2 class="sec">Full catalog (20)</h2>
-        <ul class="chips" style="margin-top:1.25rem;list-style:none;padding:0"><li class="chip hi">the-musketeer</li><li class="chip hi">the-puppeteer</li><li class="chip hi">the-almanacker</li><li class="chip hi">the-kimiraikoner</li><li class="chip ">myagents</li><li class="chip ">godspeed-core</li><li class="chip ">mycommands</li><li class="chip ">myskills</li><li class="chip ">ds4cc</li><li class="chip ">sekhmet</li><li class="chip ">xbrd-gdsp-fknpft</li><li class="chip ">xbrd-selector</li><li class="chip ">aaronplug</li><li class="chip ">godspeed-codex-command</li><li class="chip ">heuer-planning</li><li class="chip ">infinizoom</li><li class="chip ">spoderman</li><li class="chip ">the-netsshark</li><li class="chip ">punk-records-brain</li><li class="chip ">shokunin</li></ul>
-        <p class="sm subtle" style="margin-top:1rem">agent-wall / plazir18 and agent-pip are not marketplace plugins. Do not grok plugin install them from this catalog.</p>
+        <ul class="chips plain mt-5"><li class="chip hi">the-musketeer</li><li class="chip hi">the-puppeteer</li><li class="chip hi">the-almanacker</li><li class="chip hi">the-kimiraikoner</li><li class="chip">myagents</li><li class="chip">godspeed-core</li><li class="chip">mycommands</li><li class="chip">myskills</li><li class="chip">ds4cc</li><li class="chip">sekhmet</li><li class="chip">xbrd-gdsp-fknpft</li><li class="chip">xbrd-selector</li><li class="chip">aaronplug</li><li class="chip">godspeed-codex-command</li><li class="chip">heuer-planning</li><li class="chip">infinizoom</li><li class="chip">spoderman</li><li class="chip">the-netsshark</li><li class="chip">punk-records-brain</li><li class="chip">shokunin</li></ul>
+        <p class="sm subtle mt-4">agent-wall / plazir18 and agent-pip are not marketplace plugins. Do not grok plugin install them from this catalog.</p>
       </section>
-      <section class="card pad raised" style="margin-top:3.5rem">
+      <section class="card pad raised mt-14">
         <h2 class="md">Hosts</h2>
-        <ul class="grid2 sm muted" style="margin-top:0.75rem">
-          <li><span style="color:var(--fg)">Grok Build</span> — grok plugin marketplace add VeigaPunk/ds4cc-marketplace</li>
-          <li><span style="color:var(--fg)">Codex</span> — codex plugin add name@ds4cc</li>
-          <li><span style="color:var(--fg)">Kimi Code 0.28.1</span> — catalog ZIP packages; custom the-* agent profiles are not installed</li>
-          <li><span style="color:var(--fg)">OpenCode</span> — no native marketplace; scripts/install-opencode-agents.mjs</li>
+        <ul class="grid2 sm muted mt-3">
+          <li><span class="fg">Grok Build</span> — grok plugin marketplace add VeigaPunk/ds4cc-marketplace</li>
+          <li><span class="fg">Codex</span> — codex plugin add name@ds4cc</li>
+          <li><span class="fg">Kimi Code 0.28.1</span> — catalog ZIP packages; custom the-* agent profiles are not installed</li>
+          <li><span class="fg">OpenCode</span> — no native marketplace; scripts/install-opencode-agents.mjs</li>
         </ul>
-        <p class="sm" style="margin-top:1.25rem">Ready for the host CLIs? <a class="u" href="install">One-paste install</a>.</p>
+        <p class="sm mt-5">Ready for the host CLIs? <a class="u" href="install">One-paste install</a>.</p>
       </section>
     </article></main>
   <footer class="bot">
     <div class="foot">
       <div>
-        <h2>Four for one Chrome.</h2>
+        <p class="motto">Four for one Chrome.</p>
         <p>Permanent burner profile. Loopback CDP. Live OAuth. Never the daily browser. Set in JetBrainsMonoNL Nerd Font Mono.</p>
       </div>
       <div class="flinks">
@@ -101,6 +102,5 @@ done</code></pre>
       </div>
     </div>
   </footer>
-  <script src="assets/app.js"></script>
 </body>
 </html>

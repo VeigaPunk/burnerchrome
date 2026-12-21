@@ -21,6 +21,11 @@ This repo is the static product/docs site.
 - **GitHub Pages:** enable once under Settings → Pages → Source: **GitHub Actions**, then the workflow publishes https://veigapunk.github.io/burnerchrome/
 - **Vercel:** import this repo in the Vercel dashboard (static; `vercel.json` included). The connector created `burnerchrome` / `burnerchrome-pages` on the team; production deploys need a member with deploy permission.
 
+### Assets
+
+- Pages load ~10 KB Latin subsets (`fonts/jbmono-nl-latin-*.woff2`). The full Nerd Font files load only when a page uses a glyph outside the subset. Fonts are cached as immutable, so give a regenerated subset a new file name.
+- `vercel.json` sends a strict Content-Security-Policy: no inline scripts, inline styles or third-party assets. Style with classes in `assets/styles.css`.
+
 ## Why not Playwright?
 
 Real Chrome (Turnstile passes), live OAuth (no cookie export), never your daily browser, ~2k-token a11y snapshots vs 50–100k DOM dumps, agent-first CLIs for web-GUI-only features (ChatGPT Pro / Deep Research, NotebookLM Studio, SuperGrok).

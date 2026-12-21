@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>burnerchrome — Musketeer family</title>
   <meta name="description" content="Four CDP adapters. One permanent burner Chrome. Persistent OAuth for web-GUI-only features." />
+  <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0b" />
   <link rel="canonical" href="https://burnerchrome-pages.vercel.app/" />
   <meta property="og:type" content="website" />
@@ -21,10 +22,10 @@
   <meta name="twitter:description" content="Four CDP adapters. One permanent burner Chrome. Persistent OAuth for web-GUI-only features." />
   <meta name="twitter:image" content="https://burnerchrome-pages.vercel.app/assets/og.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preload" href="fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/JetBrainsMonoNLNerdFontMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="preload" href="fonts/jbmono-nl-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/jbmono-nl-latin-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/styles.css?v=2" />
+  <script src="assets/app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -36,14 +37,14 @@
         </svg>
         <span>Musketeer</span>
       </a>
-      <nav class="desk" aria-label="Primary"><a class="" href="family">Family</a>
-          <a class="" href="install">Install</a>
-          <a class="" href="burner">Burner Chrome</a>
-          <a class="" href="compare">Vs Playwright</a>
-          <a class="" href="marketplace">DS4CC</a></nav>
-      <button class="burger" type="button" data-burger aria-expanded="false" aria-label="Open menu">☰</button>
+      <nav class="desk" aria-label="Primary"><a href="family">Family</a>
+          <a href="install">Install</a>
+          <a href="burner">Burner Chrome</a>
+          <a href="compare">Vs Playwright</a>
+          <a href="marketplace">DS4CC</a></nav>
+      <button class="burger" type="button" data-burger aria-controls="menu" aria-expanded="false" aria-label="Open menu">☰</button>
     </div>
-    <nav class="mob" data-mob aria-label="Mobile"><a href="family">Family</a>
+    <nav class="mob" id="menu" data-mob aria-label="Mobile"><a href="family">Family</a>
           <a href="install">Install</a>
           <a href="burner">Burner Chrome</a>
           <a href="compare">Vs Playwright</a>
@@ -60,11 +61,11 @@
             <a class="btn" href="install">One copy-paste install →</a>
             <a class="btn ghost" href="compare">Why not Playwright</a>
           </div>
-          <p class="sm subtle" style="margin-top:1.5rem;max-width:32rem">Shared transport: Chrome 149+ on 127.0.0.1:9222 via musketeer-chrome, driven by Vercel Labs agent-browser --cdp 9222.</p>
+          <p class="sm subtle mt-6 measure">Shared transport: Chrome 149+ on 127.0.0.1:9222 via musketeer-chrome, driven by Vercel Labs agent-browser <code>--cdp 9222</code>.</p>
         </div>
-        <div class="chrome">
+        <div class="chrome" aria-hidden="true">
           <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="xs subtle" style="margin-left:0.5rem">musketeer-chrome · 127.0.0.1:9222</span>
+            <span class="xs subtle ml-2">musketeer-chrome · 127.0.0.1:9222</span>
           </div>
           <div class="tabs">
             <div class="tab">NotebookLM</div>
@@ -73,87 +74,87 @@
             <div class="tab">Kimi</div>
           </div>
           <div class="pane">
-            <div class="bar" style="width:60%"></div>
-            <div class="bar" style="width:100%"></div>
-            <div class="bar" style="width:80%"></div>
-            <div class="clip">agent-browser --cdp 9222</div>
+            <div class="bar w60"></div>
+            <div class="bar"></div>
+            <div class="bar w80"></div>
+            <div class="clip">agent-browser <code>--cdp 9222</code></div>
           </div>
         </div>
       </div>
     </section>
     <section class="band">
-      <div class="wrap grid4" style="padding-top:2.5rem;padding-bottom:2.5rem">
+      <div class="wrap grid4 snug">
         <article class="card">
           <h2 class="md">Real Chrome</h2>
-          <p class="sm muted" style="margin-top:0.5rem">Visible Chrome for Testing. Cloudflare and Turnstile see a browser, not a headless fingerprint.</p>
+          <p class="sm muted mt-2">Visible Chrome for Testing. Cloudflare and Turnstile see a browser, not a headless fingerprint.</p>
         </article>
         <article class="card">
           <h2 class="md">Live OAuth</h2>
-          <p class="sm muted" style="margin-top:0.5rem">Sign in once in the burner profile. No cookie export, no session JSON, no password replay.</p>
+          <p class="sm muted mt-2">Sign in once in the burner profile. No cookie export, no session JSON, no password replay.</p>
         </article>
         <article class="card">
           <h2 class="md">Never daily</h2>
-          <p class="sm muted" style="margin-top:0.5rem">Isolated --user-data-dir. Chrome 136+ already refuses CDP on the default sync profile.</p>
+          <p class="sm muted mt-2">Isolated <code>--user-data-dir</code>. Chrome 136+ already refuses CDP on the default sync profile.</p>
         </article>
         <article class="card">
           <h2 class="md">Agent-cheap</h2>
-          <p class="sm muted" style="margin-top:0.5rem">Compact a11y snapshots (~2k tokens) instead of 50–100k DOM dumps per Playwright step.</p>
+          <p class="sm muted mt-2">Compact a11y snapshots (~2k tokens) instead of 50–100k DOM dumps per Playwright step.</p>
         </article>
       </div>
     </section>
     <section class="band">
       <div class="wrap">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:flex-end">
+        <div class="spread end">
           <div>
             <p class="eyebrow">The family</p>
-            <h2 class="sec" style="margin-top:0.5rem">One profile, four signed-in tabs.</h2>
+            <h2 class="sec mt-2">One profile, four signed-in tabs.</h2>
           </div>
           <a class="u sm" href="family">Full roster →</a>
         </div>
-        <div class="grid2" style="margin-top:2rem">
+        <div class="grid2 mt-8">
             <a class="card" href="adapters/musketeer">
-              <div style="display:flex;justify-content:space-between;gap:0.75rem;align-items:flex-start">
+              <div class="cardhead">
                 <div>
                   <h3 class="md">The Musketeer</h3>
-                  <p class="sm muted" style="margin-top:0.25rem">Grok SuperGrok web UI</p>
+                  <p class="sm muted mt-1">Grok SuperGrok web UI</p>
                 </div>
                 <span class="badge ok">Blocks until Copy capture</span>
               </div>
-              <p class="xs subtle" style="margin-top:1rem">grok-web · grok.com</p>
-              <p class="sm muted" style="margin-top:0.75rem">xAI&#x27;s API meters credits. SuperGrok already pays for an unmetered web-UI entitlement — Expert, Heavy, Imagine, Automations — that no official CLI fully exposes.</p>
+              <p class="xs subtle mt-4">grok-web · grok.com</p>
+              <p class="sm muted mt-3">xAI&#x27;s API meters credits. SuperGrok already pays for an unmetered web-UI entitlement — Expert, Heavy, Imagine, Automations — that no official CLI fully exposes.</p>
             </a>
             <a class="card" href="adapters/puppeteer">
-              <div style="display:flex;justify-content:space-between;gap:0.75rem;align-items:flex-start">
+              <div class="cardhead">
                 <div>
                   <h3 class="md">The Puppeteer</h3>
-                  <p class="sm muted" style="margin-top:0.25rem">ChatGPT Plus / Pro web UI</p>
+                  <p class="sm muted mt-1">ChatGPT Plus / Pro web UI</p>
                 </div>
-                <span class="badge ">Fire-and-forget</span>
+                <span class="badge">Fire-and-forget</span>
               </div>
-              <p class="xs subtle" style="margin-top:1rem">chitchat · chatgpt.com</p>
-              <p class="sm muted" style="margin-top:0.75rem">GPT-5.4-Pro extended thinking and Deep Research live only on the authenticated chatgpt.com surface. Codex CLI cannot target them.</p>
+              <p class="xs subtle mt-4">chitchat · chatgpt.com</p>
+              <p class="sm muted mt-3">GPT-5.4-Pro extended thinking and Deep Research live only on the authenticated chatgpt.com surface. Codex CLI cannot target them.</p>
             </a>
             <a class="card" href="adapters/kimiraikkoner">
-              <div style="display:flex;justify-content:space-between;gap:0.75rem;align-items:flex-start">
+              <div class="cardhead">
                 <div>
                   <h3 class="md">The Kimi Räikkönen</h3>
-                  <p class="sm muted" style="margin-top:0.25rem">Kimi web UI</p>
+                  <p class="sm muted mt-1">Kimi web UI</p>
                 </div>
-                <span class="badge ">Fire-and-forget</span>
+                <span class="badge">Fire-and-forget</span>
               </div>
-              <p class="xs subtle" style="margin-top:1rem">kimiraikkoner · kimi.ai</p>
-              <p class="sm muted" style="margin-top:0.75rem">Kimi web-UI capabilities are not the same surface as the official Kimi Code CLI. The adapter reuses the already-signed-in family profile — no cookie export, no API keys.</p>
+              <p class="xs subtle mt-4">kimiraikkoner · kimi.ai</p>
+              <p class="sm muted mt-3">Kimi web-UI capabilities are not the same surface as the official Kimi Code CLI. The adapter reuses the already-signed-in family profile — no cookie export, no API keys.</p>
             </a>
             <a class="card" href="adapters/almanacker">
-              <div style="display:flex;justify-content:space-between;gap:0.75rem;align-items:flex-start">
+              <div class="cardhead">
                 <div>
                   <h3 class="md">The Almanacker</h3>
-                  <p class="sm muted" style="margin-top:0.25rem">NotebookLM studio</p>
+                  <p class="sm muted mt-1">NotebookLM studio</p>
                 </div>
-                <span class="badge ">Fire-and-forget</span>
+                <span class="badge">Fire-and-forget</span>
               </div>
-              <p class="xs subtle" style="margin-top:1rem">almanack · notebook.google.com</p>
-              <p class="sm muted" style="margin-top:0.75rem">Audio Overviews, Reports, Infographics, and notebook-scoped chat have no public API. They live inside a multi-layered Google GUI. Almanacker collapses a click-path into one command, authenticated by the live Google OAuth session.</p>
+              <p class="xs subtle mt-4">almanack · notebook.google.com</p>
+              <p class="sm muted mt-3">Audio Overviews, Reports, Infographics, and notebook-scoped chat have no public API. They live inside a multi-layered Google GUI. Almanacker collapses a click-path into one command, authenticated by the live Google OAuth session.</p>
             </a>
         </div>
       </div>
@@ -162,13 +163,13 @@
       <div class="wrap split-rev">
         <div>
           <p class="eyebrow">One paste</p>
-          <h2 class="sec" style="margin-top:0.5rem">Marketplace plugins plus host CLIs plus burner Chrome.</h2>
-          <p class="sm muted" style="margin-top:1rem">Registers <a class="u" href="https://ds4cc.com">ds4cc-marketplace</a>, installs the four adapter plugins, clones the public repos, runs each install.sh, and provisions musketeer-chrome. Then you sign in once.</p>
-          <p style="margin-top:1.5rem"><a class="btn ghost" href="install">Step-by-step</a></p>
+          <h2 class="sec mt-2">Marketplace plugins plus host CLIs plus burner Chrome.</h2>
+          <p class="sm muted mt-4">Registers <a class="u" href="https://ds4cc.com">ds4cc-marketplace</a>, installs the four adapter plugins, clones the public repos, runs each install.sh, and provisions musketeer-chrome. Then you sign in once.</p>
+          <p class="mt-6"><a class="btn ghost" href="install">Step-by-step</a></p>
         </div>
         <div><div class="copy">
-  <div class="copyhead"><span>one-paste.sh</span><button type="button" aria-live="polite" data-copy="one-paste">Copy</button></div>
-  <pre><code id="one-paste">#!/usr/bin/env bash
+  <div class="copyhead"><span>one-paste.sh</span><button type="button" aria-live="polite" data-copy="one-paste">Copy<span class="vh"> one-paste.sh</span></button></div>
+  <pre tabindex="0" role="region" aria-label="one-paste.sh"><code id="one-paste">#!/usr/bin/env bash
 # Musketeer family — one paste. Review before running.
 set -euo pipefail
 export PATH=&quot;${HOME}/.local/bin:${PATH}&quot;
@@ -225,7 +226,7 @@ echo &quot;  curl -sS http://127.0.0.1:9222/json/version&quot;
   <footer class="bot">
     <div class="foot">
       <div>
-        <h2>Four for one Chrome.</h2>
+        <p class="motto">Four for one Chrome.</p>
         <p>Permanent burner profile. Loopback CDP. Live OAuth. Never the daily browser. Set in JetBrainsMonoNL Nerd Font Mono.</p>
       </div>
       <div class="flinks">
@@ -236,6 +237,5 @@ echo &quot;  curl -sS http://127.0.0.1:9222/json/version&quot;
       </div>
     </div>
   </footer>
-  <script src="assets/app.js"></script>
 </body>
 </html>

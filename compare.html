@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Vs Playwright — Musketeer family</title>
   <meta name="description" content="Playwright is a test runner. This is a standing agent browser: persistent OAuth, web-GUI-only features, and ~2k-token a11y snapshots." />
+  <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0b" />
   <link rel="canonical" href="https://burnerchrome-pages.vercel.app/compare" />
   <meta property="og:type" content="website" />
@@ -21,10 +22,10 @@
   <meta name="twitter:description" content="Playwright is a test runner. This is a standing agent browser: persistent OAuth, web-GUI-only features, and ~2k-token a11y snapshots." />
   <meta name="twitter:image" content="https://burnerchrome-pages.vercel.app/assets/og.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preload" href="fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/JetBrainsMonoNLNerdFontMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="preload" href="fonts/jbmono-nl-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/jbmono-nl-latin-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/styles.css?v=2" />
+  <script src="assets/app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -36,17 +37,17 @@
         </svg>
         <span>Musketeer</span>
       </a>
-      <nav class="desk" aria-label="Primary"><a class="" href="family">Family</a>
-          <a class="" href="install">Install</a>
-          <a class="" href="burner">Burner Chrome</a>
-          <a class="on" aria-current="page" href="compare">Vs Playwright</a>
-          <a class="" href="marketplace">DS4CC</a></nav>
-      <button class="burger" type="button" data-burger aria-expanded="false" aria-label="Open menu">☰</button>
-    </div>
-    <nav class="mob" data-mob aria-label="Mobile"><a href="family">Family</a>
+      <nav class="desk" aria-label="Primary"><a href="family">Family</a>
           <a href="install">Install</a>
           <a href="burner">Burner Chrome</a>
-          <a href="compare">Vs Playwright</a>
+          <a aria-current="page" href="compare">Vs Playwright</a>
+          <a href="marketplace">DS4CC</a></nav>
+      <button class="burger" type="button" data-burger aria-controls="menu" aria-expanded="false" aria-label="Open menu">☰</button>
+    </div>
+    <nav class="mob" id="menu" data-mob aria-label="Mobile"><a href="family">Family</a>
+          <a href="install">Install</a>
+          <a href="burner">Burner Chrome</a>
+          <a aria-current="page" href="compare">Vs Playwright</a>
           <a href="marketplace">DS4CC</a></nav>
   </header>
   <main id="content">
@@ -54,32 +55,32 @@
       <p class="eyebrow">Comparison</p>
       <h1 class="hero">Playwright is a test runner. This is a standing agent browser.</h1>
       <p class="lede">Playwright, Puppeteer, and Selenium are excellent at CI assertions against a disposable Chromium. They are the wrong shape for persistent OAuth, web-GUI-only product features, and an agent that must stay cheap in context.</p>
-      <div class="tablewrap hair" style="margin-top:2.5rem">
-        <table style="min-width:56rem">
-          <thead><tr><th>Axis</th><th>Musketeer family</th><th>Playwright</th><th>Puppeteer / others</th></tr></thead>
-          <tbody><tr><td><strong>Browser</strong></td><td>Real Chrome for Testing, visible window, no headless fingerprint</td><td class='muted'>Bundled Chromium, often headless — flagged by Cloudflare and Turnstile</td><td class='muted'>Puppeteer same stack. Selenium older WebDriver surface.</td></tr><tr><td><strong>Auth</strong></td><td>Live OAuth in a permanent burner profile. Sign in once. No cookie export.</td><td class='muted'>storageState JSON, saved cookies, or a fresh login every run</td><td class='muted'>Cookie jars, session JSON, password replay. High blast radius.</td></tr><tr><td><strong>Daily browser</strong></td><td>Never. Isolated --user-data-dir. Chrome 136+ refuses CDP on the default sync profile anyway.</td><td class='muted'>Can attach, but most guides launch or hijack the user&#x27;s main profile</td><td class='muted'>Commonly attach to the daily profile. One bug, whole session.</td></tr><tr><td><strong>Web-GUI-only features</strong></td><td>The point. GPT-5.4-Pro extended, Deep Research, NotebookLM Studio, Grok Expert/Imagine.</td><td class='muted'>Possible, but you write a test harness for each click-path</td><td class='muted'>API-first tools simply cannot reach these surfaces.</td></tr><tr><td><strong>Agent context cost</strong></td><td>agent-browser compact a11y snapshots — about 2k tokens</td><td class='muted'>Full DOM / accessibility tree, often 50–100k+ tokens per step</td><td class='muted'>Same class of dump, or screenshot-only vision.</td></tr><tr><td><strong>Driver</strong></td><td>Vercel Labs agent-browser — Rust daemon, --cdp 9222, --pin-tab</td><td class='muted'>Node test runner. Excellent for CI. Wrong shape for a standing agent CLI.</td><td class='muted'>Node Puppeteer, Java/Python Selenium, vision bots.</td></tr><tr><td><strong>Family sharing</strong></td><td>One profile, four signed-in tabs, four CLIs. Sequential fires only.</td><td class='muted'>DIY. Each script brings its own browser or fights for a port.</td><td class='muted'>Usually one-off scripts, not a family.</td></tr><tr><td><strong>Security posture</strong></td><td>CDP bound to 127.0.0.1 only. Non-loopback rejected. Sandbox kept. No crash-bubble, no sync.</td><td class='muted'>Devtools endpoint often left open; headless flags disable sandbox in CI recipes</td><td class='muted'>Remote Selenium grids expose the session. Cookie bots leak credentials.</td></tr></tbody>
+      <div class="tablewrap hair mt-10" tabindex="0" role="region" aria-label="Comparison with Playwright and others">
+        <table class="wide">
+          <thead><tr><th scope="col">Axis</th><th scope="col">Musketeer family</th><th scope="col">Playwright</th><th scope="col">Puppeteer / others</th></tr></thead>
+          <tbody><tr><th scope="row">Browser</th><td>Real Chrome for Testing, visible window, no headless fingerprint</td><td class="muted">Bundled Chromium, often headless — flagged by Cloudflare and Turnstile</td><td class="muted">Puppeteer same stack. Selenium older WebDriver surface.</td></tr><tr><th scope="row">Auth</th><td>Live OAuth in a permanent burner profile. Sign in once. No cookie export.</td><td class="muted">storageState JSON, saved cookies, or a fresh login every run</td><td class="muted">Cookie jars, session JSON, password replay. High blast radius.</td></tr><tr><th scope="row">Daily browser</th><td>Never. Isolated <code>--user-data-dir</code>. Chrome 136+ refuses CDP on the default sync profile anyway.</td><td class="muted">Can attach, but most guides launch or hijack the user&#x27;s main profile</td><td class="muted">Commonly attach to the daily profile. One bug, whole session.</td></tr><tr><th scope="row">Web-GUI-only features</th><td>The point. GPT-5.4-Pro extended, Deep Research, NotebookLM Studio, Grok Expert/Imagine.</td><td class="muted">Possible, but you write a test harness for each click-path</td><td class="muted">API-first tools simply cannot reach these surfaces.</td></tr><tr><th scope="row">Agent context cost</th><td>agent-browser compact a11y snapshots — about 2k tokens</td><td class="muted">Full DOM / accessibility tree, often 50–100k+ tokens per step</td><td class="muted">Same class of dump, or screenshot-only vision.</td></tr><tr><th scope="row">Driver</th><td>Vercel Labs agent-browser — Rust daemon, <code>--cdp 9222</code>, <code>--pin-tab</code></td><td class="muted">Node test runner. Excellent for CI. Wrong shape for a standing agent CLI.</td><td class="muted">Node Puppeteer, Java/Python Selenium, vision bots.</td></tr><tr><th scope="row">Family sharing</th><td>One profile, four signed-in tabs, four CLIs. Sequential fires only.</td><td class="muted">DIY. Each script brings its own browser or fights for a port.</td><td class="muted">Usually one-off scripts, not a family.</td></tr><tr><th scope="row">Security posture</th><td>CDP bound to 127.0.0.1 only. Non-loopback rejected. Sandbox kept. No crash-bubble, no sync.</td><td class="muted">Devtools endpoint often left open; headless flags disable sandbox in CI recipes</td><td class="muted">Remote Selenium grids expose the session. Cookie bots leak credentials.</td></tr></tbody>
         </table>
       </div>
-      <section class="grid3" style="margin-top:3.5rem">
-        <div class="card pad"><h2 class="md">Real Chrome, not a bot</h2><p class="sm muted" style="margin-top:0.5rem">Visible Chrome for Testing. No headless flag. Cloudflare and Turnstile treat it as a browser because it is one.</p></div>
-        <div class="card pad"><h2 class="md">OAuth stays in the profile</h2><p class="sm muted" style="margin-top:0.5rem">SuperGrok, ChatGPT Pro, Kimi, Google. Signed in once, in a window you can see. No storageState.json in a repo.</p></div>
-        <div class="card pad"><h2 class="md">Built for agents</h2><p class="sm muted" style="margin-top:0.5rem">agent-browser is a Rust daemon with pin-tab, compact snapshots, and a 50k character ceiling. Playwright dumps the world.</p></div>
+      <section class="grid3 mt-14">
+        <div class="card pad"><h2 class="md">Real Chrome, not a bot</h2><p class="sm muted mt-2">Visible Chrome for Testing. No headless flag. Cloudflare and Turnstile treat it as a browser because it is one.</p></div>
+        <div class="card pad"><h2 class="md">OAuth stays in the profile</h2><p class="sm muted mt-2">SuperGrok, ChatGPT Pro, Kimi, Google. Signed in once, in a window you can see. No storageState.json in a repo.</p></div>
+        <div class="card pad"><h2 class="md">Built for agents</h2><p class="sm muted mt-2">agent-browser is a Rust daemon with pin-tab, compact snapshots, and a 50k character ceiling. Playwright dumps the world.</p></div>
       </section>
-      <section class="card pad raised" style="margin-top:3.5rem">
+      <section class="card pad raised mt-14">
         <h2 class="md">What this is not</h2>
-        <ul class="sm muted" style="margin-top:0.75rem">
+        <ul class="sm muted mt-3">
           <li>Not a replacement for Playwright in CI. Keep Playwright for tests.</li>
           <li>Not a stealth / anti-detect product. It is a real browser profile.</li>
           <li>Not remote browser-as-a-service. CDP stays on this machine.</li>
           <li>Not your daily driver. If you need shopping tabs, use the other Chrome.</li>
         </ul>
-        <p style="margin-top:1.5rem"><a class="btn" href="install">Install the family</a></p>
+        <p class="mt-6"><a class="btn" href="install">Install the family</a></p>
       </section>
     </article></main>
   <footer class="bot">
     <div class="foot">
       <div>
-        <h2>Four for one Chrome.</h2>
+        <p class="motto">Four for one Chrome.</p>
         <p>Permanent burner profile. Loopback CDP. Live OAuth. Never the daily browser. Set in JetBrainsMonoNL Nerd Font Mono.</p>
       </div>
       <div class="flinks">
@@ -90,6 +91,5 @@
       </div>
     </div>
   </footer>
-  <script src="assets/app.js"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Install — Musketeer family</title>
   <meta name="description" content="One paste registers the DS4CC marketplace, installs the four adapter plugins and host CLIs, and provisions musketeer-chrome. Then sign in once." />
+  <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0b" />
   <link rel="canonical" href="https://burnerchrome-pages.vercel.app/install" />
   <meta property="og:type" content="website" />
@@ -21,10 +22,10 @@
   <meta name="twitter:description" content="One paste registers the DS4CC marketplace, installs the four adapter plugins and host CLIs, and provisions musketeer-chrome. Then sign in once." />
   <meta name="twitter:image" content="https://burnerchrome-pages.vercel.app/assets/og.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preload" href="fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/JetBrainsMonoNLNerdFontMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="preload" href="fonts/jbmono-nl-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/jbmono-nl-latin-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/styles.css?v=2" />
+  <script src="assets/app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -36,15 +37,15 @@
         </svg>
         <span>Musketeer</span>
       </a>
-      <nav class="desk" aria-label="Primary"><a class="" href="family">Family</a>
-          <a class="on" aria-current="page" href="install">Install</a>
-          <a class="" href="burner">Burner Chrome</a>
-          <a class="" href="compare">Vs Playwright</a>
-          <a class="" href="marketplace">DS4CC</a></nav>
-      <button class="burger" type="button" data-burger aria-expanded="false" aria-label="Open menu">☰</button>
+      <nav class="desk" aria-label="Primary"><a href="family">Family</a>
+          <a aria-current="page" href="install">Install</a>
+          <a href="burner">Burner Chrome</a>
+          <a href="compare">Vs Playwright</a>
+          <a href="marketplace">DS4CC</a></nav>
+      <button class="burger" type="button" data-burger aria-controls="menu" aria-expanded="false" aria-label="Open menu">☰</button>
     </div>
-    <nav class="mob" data-mob aria-label="Mobile"><a href="family">Family</a>
-          <a href="install">Install</a>
+    <nav class="mob" id="menu" data-mob aria-label="Mobile"><a href="family">Family</a>
+          <a aria-current="page" href="install">Install</a>
           <a href="burner">Burner Chrome</a>
           <a href="compare">Vs Playwright</a>
           <a href="marketplace">DS4CC</a></nav>
@@ -55,15 +56,15 @@
       <h1 class="hero">One paste, then sign in once.</h1>
       <p class="lede">Marketplace plugins give Grok and Codex the skills. The four public repos install the host CLIs and musketeer-chrome. Plugins alone do not launch Chrome. Chrome alone does not install chitchat.</p>
       <div data-tabs>
-        <div class="tabsbar">
-          <button type="button" class="on" data-tab="one">One paste</button>
-          <button type="button" data-tab="grok">Grok plugins</button>
-          <button type="button" data-tab="codex">Codex plugins</button>
-          <button type="button" data-tab="kimi">Kimi CLI</button>
+        <div class="tabsbar" role="tablist" aria-label="Install method">
+          <button type="button" role="tab" id="tab-one" aria-controls="pane-one" aria-selected="true" data-tab="one">One paste</button>
+          <button type="button" role="tab" id="tab-grok" aria-controls="pane-grok" aria-selected="false" tabindex="-1" data-tab="grok">Grok plugins</button>
+          <button type="button" role="tab" id="tab-codex" aria-controls="pane-codex" aria-selected="false" tabindex="-1" data-tab="codex">Codex plugins</button>
+          <button type="button" role="tab" id="tab-kimi" aria-controls="pane-kimi" aria-selected="false" tabindex="-1" data-tab="kimi">Kimi CLI</button>
         </div>
-        <div data-pane="one"><div class="copy">
-  <div class="copyhead"><span>one-paste.sh</span><button type="button" aria-live="polite" data-copy="inst-one">Copy</button></div>
-  <pre><code id="inst-one">#!/usr/bin/env bash
+        <div role="tabpanel" id="pane-one" aria-labelledby="tab-one" data-pane="one"><div class="copy">
+  <div class="copyhead"><span>one-paste.sh</span><button type="button" aria-live="polite" data-copy="inst-one">Copy<span class="vh"> one-paste.sh</span></button></div>
+  <pre tabindex="0" role="region" aria-label="one-paste.sh"><code id="inst-one">#!/usr/bin/env bash
 # Musketeer family — one paste. Review before running.
 set -euo pipefail
 export PATH=&quot;${HOME}/.local/bin:${PATH}&quot;
@@ -114,41 +115,41 @@ echo &quot;Verify CDP (loopback only):&quot;
 echo &quot;  curl -sS http://127.0.0.1:9222/json/version&quot;
 </code></pre>
 </div></div>
-        <div data-pane="grok" hidden><div class="copy">
-  <div class="copyhead"><span>grok plugin</span><button type="button" aria-live="polite" data-copy="inst-grok">Copy</button></div>
+        <div role="tabpanel" id="pane-grok" aria-labelledby="tab-grok" data-pane="grok" hidden><div class="copy">
+  <div class="copyhead"><span>grok plugin</span><button type="button" aria-live="polite" data-copy="inst-grok">Copy<span class="vh"> grok plugin</span></button></div>
   <pre><code id="inst-grok">grok plugin marketplace add VeigaPunk/ds4cc-marketplace
 for p in the-musketeer the-puppeteer the-almanacker the-kimiraikoner; do
   grok plugin install &quot;$p&quot; --trust &amp;&amp; grok plugin enable &quot;$p&quot;
 done</code></pre>
 </div></div>
-        <div data-pane="codex" hidden><div class="copy">
-  <div class="copyhead"><span>codex plugin</span><button type="button" aria-live="polite" data-copy="inst-codex">Copy</button></div>
+        <div role="tabpanel" id="pane-codex" aria-labelledby="tab-codex" data-pane="codex" hidden><div class="copy">
+  <div class="copyhead"><span>codex plugin</span><button type="button" aria-live="polite" data-copy="inst-codex">Copy<span class="vh"> codex plugin</span></button></div>
   <pre><code id="inst-codex">codex plugin marketplace add VeigaPunk/ds4cc-marketplace
 for p in the-musketeer the-puppeteer the-almanacker the-kimiraikoner; do
   codex plugin add &quot;${p}@ds4cc&quot; --json
 done</code></pre>
 </div></div>
-        <div data-pane="kimi" hidden><div class="copy">
-  <div class="copyhead"><span>kimi tui</span><button type="button" aria-live="polite" data-copy="inst-kimi">Copy</button></div>
+        <div role="tabpanel" id="pane-kimi" aria-labelledby="tab-kimi" data-pane="kimi" hidden><div class="copy">
+  <div class="copyhead"><span>kimi tui</span><button type="button" aria-live="polite" data-copy="inst-kimi">Copy<span class="vh"> kimi tui</span></button></div>
   <pre><code id="inst-kimi">/plugins marketplace https://veigapunk.github.io/ds4cc-marketplace/.kimi-plugin/marketplace.json
 # Kimi 0.28.1 cannot install this marketplace&#x27;s custom the-* agent profiles.
 # Host CLIs still come from the four public repos + musketeer-chrome.</code></pre>
 </div></div>
       </div>
-      <ol style="list-style:none;padding:0;margin:3.5rem 0 0;display:grid;gap:2.5rem">
+      <ol class="plain walk mt-14">
         <li class="steps">
           <div><p class="num">01</p><h2 class="md">Review, then paste</h2></div>
           <div class="muted">
             <p>The one-paste block installs agent-browser, optionally the official Grok CLI, registers <a class="u" href="https://github.com/VeigaPunk/ds4cc-marketplace">VeigaPunk/ds4cc-marketplace</a>, enables the four adapter plugins, clones the four public repos, and runs each install.sh plus install-automation-chrome.</p>
-            <p class="sm subtle" style="margin-top:0.75rem">Plugin slug for Kimi is <span class="badge">the-kimiraikoner</span> (disk name). Product repo and CLI are <span class="badge">the-kimiraikkoner</span> / <span class="badge">kimiraikkoner</span>.</p>
+            <p class="sm subtle mt-3">Plugin slug for Kimi is <span class="badge">the-kimiraikoner</span> (disk name). Product repo and CLI are <span class="badge">the-kimiraikkoner</span> / <span class="badge">kimiraikkoner</span>.</p>
           </div>
         </li>
         <li class="steps">
           <div><p class="num">02</p><h2 class="md">Launch the burner profile</h2></div>
           <div class="muted">
             <p>Argument-free musketeer-chrome opens NotebookLM, Grok, ChatGPT, and Kimi. Chrome 149+ only. Isolated user-data-dir. CDP on loopback. Details live on the <a class="u" href="burner">burner Chrome</a> page.</p>
-            <div style="margin-top:1rem"><div class="copy">
-  <div class="copyhead"><span>boot</span><button type="button" aria-live="polite" data-copy="inst-boot">Copy</button></div>
+            <div class="mt-4"><div class="copy">
+  <div class="copyhead"><span>boot</span><button type="button" aria-live="polite" data-copy="inst-boot">Copy<span class="vh"> boot</span></button></div>
   <pre><code id="inst-boot">eval &quot;$(fnm env --shell bash)&quot;   # node + agent-browser on PATH
 export PATH=&quot;$(dirname &quot;$(command -v node)&quot;):$HOME/.local/bin:$PATH&quot;
 musketeer-chrome
@@ -165,15 +166,15 @@ curl -sS http://127.0.0.1:9222/json/version</code></pre>
               <li>chatgpt.com — Plus or Pro</li>
               <li>kimi.ai — your Kimi web session</li>
             </ul>
-            <p style="margin-top:0.75rem">That live OAuth is the auth. There is no cookie file to export and no API key to mint. Later launches reuse the same profile.</p>
+            <p class="mt-3">That live OAuth is the auth. There is no cookie file to export and no API key to mint. Later launches reuse the same profile.</p>
           </div>
         </li>
         <li class="steps">
           <div><p class="num">04</p><h2 class="md">WSL / Windows shortcut</h2></div>
           <div class="muted">
-            <p>On WSL the Linux CLIs drive Windows Chrome Dev. Close every Chrome Dev instance first — including tray. The --user-data-dir flag is mandatory; Chrome 136+ silently refuses CDP on the default profile.</p>
-            <div style="margin-top:1rem"><div class="copy">
-  <div class="copyhead"><span>Windows shortcut target</span><button type="button" aria-live="polite" data-copy="inst-wsl">Copy</button></div>
+            <p>On WSL the Linux CLIs drive Windows Chrome Dev. Close every Chrome Dev instance first — including tray. The <code>--user-data-dir</code> flag is mandatory; Chrome 136+ silently refuses CDP on the default profile.</p>
+            <div class="mt-4"><div class="copy">
+  <div class="copyhead"><span>Windows shortcut target</span><button type="button" aria-live="polite" data-copy="inst-wsl">Copy<span class="vh"> Windows shortcut target</span></button></div>
   <pre><code id="inst-wsl">&quot;C:\Program Files\Google\Chrome Dev\Application\chrome.exe&quot; &quot;--user-data-dir=C:\ChromeAutomation&quot; --remote-debugging-port=9222 --no-first-run --no-default-browser-check</code></pre>
 </div></div>
           </div>
@@ -182,15 +183,15 @@ curl -sS http://127.0.0.1:9222/json/version</code></pre>
           <div><p class="num">05</p><h2 class="md">Fire sequentially</h2></div>
           <div class="muted">
             <p>Concurrent bridges race tabs — ChatGPT can land on a Grok title. Wait for each confirmation before the next.</p>
-            <div style="margin-top:1rem"><div class="copy">
-  <div class="copyhead"><span>first fires</span><button type="button" aria-live="polite" data-copy="inst-fire">Copy</button></div>
+            <div class="mt-4"><div class="copy">
+  <div class="copyhead"><span>first fires</span><button type="button" aria-live="polite" data-copy="inst-fire">Copy<span class="vh"> first fires</span></button></div>
   <pre><code id="inst-fire"># Sequential only — concurrent bridges race tabs.
 chitchat --model pro &quot;Write a 40-page research brief on lattice cryptography post-2024&quot;
 grok-web &quot;give me a 3-line haiku about persistent browser cookies&quot;
 kimiraikkoner &quot;summarize the last answer in six lines&quot;
 almanack studio audio deep-dive &quot;A 3-host deep dive on agentic orchestration&quot;</code></pre>
 </div></div>
-            <p class="sm subtle" style="margin-top:0.75rem">grok-web blocks until Copy capture. chitchat, kimiraikkoner, and almanack are fire-and-forget — read the tab.</p>
+            <p class="sm subtle mt-3">grok-web blocks until Copy capture. chitchat, kimiraikkoner, and almanack are fire-and-forget — read the tab.</p>
           </div>
         </li>
       </ol>
@@ -198,7 +199,7 @@ almanack studio audio deep-dive &quot;A 3-host deep dive on agentic orchestratio
   <footer class="bot">
     <div class="foot">
       <div>
-        <h2>Four for one Chrome.</h2>
+        <p class="motto">Four for one Chrome.</p>
         <p>Permanent burner profile. Loopback CDP. Live OAuth. Never the daily browser. Set in JetBrainsMonoNL Nerd Font Mono.</p>
       </div>
       <div class="flinks">
@@ -209,6 +210,5 @@ almanack studio audio deep-dive &quot;A 3-host deep dive on agentic orchestratio
       </div>
     </div>
   </footer>
-  <script src="assets/app.js"></script>
 </body>
 </html>
