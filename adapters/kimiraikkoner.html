@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Kimi Räikkönen — Musketeer family</title>
   <meta name="description" content="kimiraikkoner fires a prompt into the kimi.ai web UI and exits. Never named kimi, so it cannot collide with the official Kimi Code CLI." />
+  <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0b" />
   <link rel="canonical" href="https://burnerchrome-pages.vercel.app/adapters/kimiraikkoner" />
   <meta property="og:type" content="website" />
@@ -21,10 +22,10 @@
   <meta name="twitter:description" content="kimiraikkoner fires a prompt into the kimi.ai web UI and exits. Never named kimi, so it cannot collide with the official Kimi Code CLI." />
   <meta name="twitter:image" content="https://burnerchrome-pages.vercel.app/assets/og.png" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preload" href="../fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="../fonts/JetBrainsMonoNLNerdFontMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="preload" href="../fonts/jbmono-nl-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/jbmono-nl-latin-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/styles.css?v=2" />
+  <script src="../assets/app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -36,14 +37,14 @@
         </svg>
         <span>Musketeer</span>
       </a>
-      <nav class="desk" aria-label="Primary"><a class="on" aria-current="page" href="../family">Family</a>
-          <a class="" href="../install">Install</a>
-          <a class="" href="../burner">Burner Chrome</a>
-          <a class="" href="../compare">Vs Playwright</a>
-          <a class="" href="../marketplace">DS4CC</a></nav>
-      <button class="burger" type="button" data-burger aria-expanded="false" aria-label="Open menu">☰</button>
+      <nav class="desk" aria-label="Primary"><a aria-current="page" href="../family">Family</a>
+          <a href="../install">Install</a>
+          <a href="../burner">Burner Chrome</a>
+          <a href="../compare">Vs Playwright</a>
+          <a href="../marketplace">DS4CC</a></nav>
+      <button class="burger" type="button" data-burger aria-controls="menu" aria-expanded="false" aria-label="Open menu">☰</button>
     </div>
-    <nav class="mob" data-mob aria-label="Mobile"><a href="../family">Family</a>
+    <nav class="mob" id="menu" data-mob aria-label="Mobile"><a aria-current="page" href="../family">Family</a>
           <a href="../install">Install</a>
           <a href="../burner">Burner Chrome</a>
           <a href="../compare">Vs Playwright</a>
@@ -52,51 +53,51 @@
   <main id="content">
     <article class="wrap">
       <a class="sm muted u" href="../family">← Family</a>
-      <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem">
+      <div class="spread mt-6">
         <div>
           <p class="eyebrow">kimi.ai</p>
           <h1 class="hero">The Kimi Räikkönen</h1>
-          <p class="muted" style="margin-top:0.5rem">Kimi web UI</p>
+          <p class="muted mt-2">Kimi web UI</p>
         </div>
-        <div class="row" style="margin-top:0">
+        <div class="row mt-0">
           <span class="badge">kimiraikkoner</span>
           <span class="badge">the-kimiraikoner</span>
-          <span class="badge ">Fire-and-forget</span>
+          <span class="badge">Fire-and-forget</span>
         </div>
       </div>
       <p class="lede">Kimi web-UI capabilities are not the same surface as the official Kimi Code CLI. The adapter reuses the already-signed-in family profile — no cookie export, no API keys.</p>
-      <p class="muted" style="margin-top:1rem;max-width:36rem">Fires a prompt into kimi.ai and exits. The binary is never named kimi, so it cannot collide with the official Kimi Code CLI on PATH. Hosts are allowlisted to kimi.ai (canonical), kimi.com (legacy tabs), and moonshot.cn.</p>
-      <p class="sm subtle" style="margin-top:1rem;max-width:36rem">Product repo and CLI use the double-k spelling (the-kimiraikkoner / kimiraikkoner). The DS4CC marketplace plugin slug is the-kimiraikoner — that is the disk name grok plugin install expects.</p>
-      <p style="margin-top:2rem"><a class="u sm" href="https://github.com/VeigaPunk/the-kimiraikkoner">VeigaPunk/the-kimiraikkoner ↗</a></p>
-      <section style="margin-top:3rem">
+      <p class="muted mt-4 measure">Fires a prompt into kimi.ai and exits. The binary is never named kimi, so it cannot collide with the official Kimi Code CLI on PATH. Hosts are allowlisted to kimi.ai (canonical), kimi.com (legacy tabs), and moonshot.cn.</p>
+      <p class="sm subtle mt-4 measure">Product repo and CLI use the double-k spelling (the-kimiraikkoner / kimiraikkoner). The DS4CC marketplace plugin slug is the-kimiraikoner — that is the disk name grok plugin install expects.</p>
+      <p class="mt-8"><a class="u sm" href="https://github.com/VeigaPunk/the-kimiraikkoner">VeigaPunk/the-kimiraikkoner ↗</a></p>
+      <section class="mt-12">
         <h2 class="sec">Commands</h2>
-        <div style="margin-top:1rem"><div class="copy">
-  <div class="copyhead"><span>Fire a prompt</span><button type="button" aria-live="polite" data-copy="kimiraikkoner-c0">Copy</button></div>
+        <div class="mt-4"><div class="copy">
+  <div class="copyhead"><span>Fire a prompt</span><button type="button" aria-live="polite" data-copy="kimiraikkoner-c0">Copy<span class="vh"> Fire a prompt</span></button></div>
   <pre><code id="kimiraikkoner-c0">kimiraikkoner &quot;summarize this thread in six lines&quot;</code></pre>
-</div></div><div style="margin-top:1rem"><div class="copy">
-  <div class="copyhead"><span>Stdin</span><button type="button" aria-live="polite" data-copy="kimiraikkoner-c1">Copy</button></div>
+</div></div><div class="mt-4"><div class="copy">
+  <div class="copyhead"><span>Stdin</span><button type="button" aria-live="polite" data-copy="kimiraikkoner-c1">Copy<span class="vh"> Stdin</span></button></div>
   <pre><code id="kimiraikkoner-c1">printf &#x27;%s&#x27; &quot;$long_prompt&quot; | kimiraikkoner --stdin</code></pre>
-</div></div><div style="margin-top:1rem"><div class="copy">
-  <div class="copyhead"><span>Fresh tab</span><button type="button" aria-live="polite" data-copy="kimiraikkoner-c2">Copy</button></div>
+</div></div><div class="mt-4"><div class="copy">
+  <div class="copyhead"><span>Fresh tab</span><button type="button" aria-live="polite" data-copy="kimiraikkoner-c2">Copy<span class="vh"> Fresh tab</span></button></div>
   <pre><code id="kimiraikkoner-c2">kimiraikkoner --new-chat &quot;start a fresh tab&quot;</code></pre>
 </div></div>
       </section>
-      <section class="grid2" style="margin-top:3rem">
+      <section class="grid2 mt-12">
         <div>
           <h2 class="sec">Limits</h2>
-          <ul class="sm muted" style="margin-top:1rem"><li>Fire-and-forget. Read the reply in the Kimi tab.</li><li>Never install or invoke a binary named kimi from this family.</li><li>Non-loopback CDP is rejected unless KIMIRAIKONER_DANGEROUS_ALLOW_REMOTE_CDP=1.</li><li>Spoof hosts such as kimi.ai.evil.example are rejected.</li></ul>
+          <ul class="sm muted mt-4"><li>Fire-and-forget. Read the reply in the Kimi tab.</li><li>Never install or invoke a binary named kimi from this family.</li><li>Non-loopback CDP is rejected unless KIMIRAIKONER_DANGEROUS_ALLOW_REMOTE_CDP=1.</li><li>Spoof hosts such as kimi.ai.evil.example are rejected.</li></ul>
         </div>
         <div>
           <h2 class="sec">Flags and env</h2>
-          <ul style="list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:0.5rem"><li class="card xs" style="padding:0.5rem 0.75rem">--stdin</li><li class="card xs" style="padding:0.5rem 0.75rem">--new-chat</li><li class="card xs" style="padding:0.5rem 0.75rem">KIMIRAIKONER_CDP_HOST</li><li class="card xs" style="padding:0.5rem 0.75rem">KIMIRAIKONER_CDP_PORT</li></ul>
+          <ul class="plain flaglist mt-4"><li class="card xs"><code>--stdin</code></li><li class="card xs"><code>--new-chat</code></li><li class="card xs"><code>KIMIRAIKONER_CDP_HOST</code></li><li class="card xs"><code>KIMIRAIKONER_CDP_PORT</code></li></ul>
         </div>
       </section>
-      <nav class="row" style="margin-top:3.5rem;border-top:1px solid var(--border);padding-top:2rem"><a class="btn ghost" href="musketeer">The Musketeer</a><a class="btn ghost" href="puppeteer">The Puppeteer</a><a class="btn ghost" href="almanacker">The Almanacker</a></nav>
+      <nav class="row siblings" aria-label="Other adapters"><a class="btn ghost" href="musketeer">The Musketeer</a><a class="btn ghost" href="puppeteer">The Puppeteer</a><a class="btn ghost" href="almanacker">The Almanacker</a></nav>
     </article></main>
   <footer class="bot">
     <div class="foot">
       <div>
-        <h2>Four for one Chrome.</h2>
+        <p class="motto">Four for one Chrome.</p>
         <p>Permanent burner profile. Loopback CDP. Live OAuth. Never the daily browser. Set in JetBrainsMonoNL Nerd Font Mono.</p>
       </div>
       <div class="flinks">
@@ -107,6 +108,5 @@
       </div>
     </div>
   </footer>
-  <script src="../assets/app.js"></script>
 </body>
 </html>

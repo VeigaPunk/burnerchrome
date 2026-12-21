@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Musketeer — Musketeer family</title>
   <meta name="description" content="grok-web drives the SuperGrok web UI from the CLI: streams the prompt, waits for completion, and captures Grok's own Copy button verbatim." />
+  <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0c0c0b" />
   <link rel="canonical" href="https://burnerchrome-pages.vercel.app/adapters/musketeer" />
   <meta property="og:type" content="website" />
@@ -21,10 +22,10 @@
   <meta name="twitter:description" content="grok-web drives the SuperGrok web UI from the CLI: streams the prompt, waits for completion, and captures Grok's own Copy button verbatim." />
   <meta name="twitter:image" content="https://burnerchrome-pages.vercel.app/assets/og.png" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preload" href="../fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="../fonts/JetBrainsMonoNLNerdFontMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="preload" href="../fonts/jbmono-nl-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/jbmono-nl-latin-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/styles.css?v=2" />
+  <script src="../assets/app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -36,14 +37,14 @@
         </svg>
         <span>Musketeer</span>
       </a>
-      <nav class="desk" aria-label="Primary"><a class="on" aria-current="page" href="../family">Family</a>
-          <a class="" href="../install">Install</a>
-          <a class="" href="../burner">Burner Chrome</a>
-          <a class="" href="../compare">Vs Playwright</a>
-          <a class="" href="../marketplace">DS4CC</a></nav>
-      <button class="burger" type="button" data-burger aria-expanded="false" aria-label="Open menu">☰</button>
+      <nav class="desk" aria-label="Primary"><a aria-current="page" href="../family">Family</a>
+          <a href="../install">Install</a>
+          <a href="../burner">Burner Chrome</a>
+          <a href="../compare">Vs Playwright</a>
+          <a href="../marketplace">DS4CC</a></nav>
+      <button class="burger" type="button" data-burger aria-controls="menu" aria-expanded="false" aria-label="Open menu">☰</button>
     </div>
-    <nav class="mob" data-mob aria-label="Mobile"><a href="../family">Family</a>
+    <nav class="mob" id="menu" data-mob aria-label="Mobile"><a aria-current="page" href="../family">Family</a>
           <a href="../install">Install</a>
           <a href="../burner">Burner Chrome</a>
           <a href="../compare">Vs Playwright</a>
@@ -52,48 +53,48 @@
   <main id="content">
     <article class="wrap">
       <a class="sm muted u" href="../family">← Family</a>
-      <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem">
+      <div class="spread mt-6">
         <div>
           <p class="eyebrow">grok.com</p>
           <h1 class="hero">The Musketeer</h1>
-          <p class="muted" style="margin-top:0.5rem">Grok SuperGrok web UI</p>
+          <p class="muted mt-2">Grok SuperGrok web UI</p>
         </div>
-        <div class="row" style="margin-top:0">
+        <div class="row mt-0">
           <span class="badge">grok-web</span>
           <span class="badge">the-musketeer</span>
           <span class="badge ok">Blocks until Copy capture</span>
         </div>
       </div>
       <p class="lede">xAI&#x27;s API meters credits. SuperGrok already pays for an unmetered web-UI entitlement — Expert, Heavy, Imagine, Automations — that no official CLI fully exposes.</p>
-      <p class="muted" style="margin-top:1rem;max-width:36rem">Attaches to the family Chrome, finds or opens a grok.com tab, types the prompt, waits for streaming to finish, then captures Grok&#x27;s own Copy button via navigator.clipboard.writeText. Returns verbatim formatting, not a scraped DOM dump.</p>
-      <p class="sm subtle" style="margin-top:1rem;max-width:36rem">If the official Grok Build CLI already owns the grok command, use grok-web. The installer still ships a grok symlink when that name is free.</p>
-      <p style="margin-top:2rem"><a class="u sm" href="https://github.com/VeigaPunk/the-musketeer">VeigaPunk/the-musketeer ↗</a></p>
-      <section style="margin-top:3rem">
+      <p class="muted mt-4 measure">Attaches to the family Chrome, finds or opens a grok.com tab, types the prompt, waits for streaming to finish, then captures Grok&#x27;s own Copy button via navigator.clipboard.writeText. Returns verbatim formatting, not a scraped DOM dump.</p>
+      <p class="sm subtle mt-4 measure">If the official Grok Build CLI already owns the grok command, use grok-web. The installer still ships a grok symlink when that name is free.</p>
+      <p class="mt-8"><a class="u sm" href="https://github.com/VeigaPunk/the-musketeer">VeigaPunk/the-musketeer ↗</a></p>
+      <section class="mt-12">
         <h2 class="sec">Commands</h2>
-        <div style="margin-top:1rem"><div class="copy">
-  <div class="copyhead"><span>Capture a reply</span><button type="button" aria-live="polite" data-copy="musketeer-c0">Copy</button></div>
+        <div class="mt-4"><div class="copy">
+  <div class="copyhead"><span>Capture a reply</span><button type="button" aria-live="polite" data-copy="musketeer-c0">Copy<span class="vh"> Capture a reply</span></button></div>
   <pre><code id="musketeer-c0">grok-web &quot;give me a 3-line haiku about persistent browser cookies&quot;</code></pre>
-</div></div><div style="margin-top:1rem"><div class="copy">
-  <div class="copyhead"><span>Expert mode, long wait</span><button type="button" aria-live="polite" data-copy="musketeer-c1">Copy</button></div>
+</div></div><div class="mt-4"><div class="copy">
+  <div class="copyhead"><span>Expert mode, long wait</span><button type="button" aria-live="polite" data-copy="musketeer-c1">Copy<span class="vh"> Expert mode, long wait</span></button></div>
   <pre><code id="musketeer-c1">GROK_MODE=Expert GROK_WAIT_CEILING_S=240 grok-web &quot;architecture review of this design&quot;</code></pre>
 </div></div>
       </section>
-      <section class="grid2" style="margin-top:3rem">
+      <section class="grid2 mt-12">
         <div>
           <h2 class="sec">Limits</h2>
-          <ul class="sm muted" style="margin-top:1rem"><li>Reuses the open grok.com tab — pin a dedicated tab if you want isolation from manual chats.</li><li>Default wait ceiling is 90s. Raise GROK_WAIT_CEILING_S for Expert or Heavy.</li><li>Selectors are Grok-UI-specific and will need updates after a redesign.</li><li>Do not retry on timeout from an orchestrator — SuperGrok rate limits punish re-submits.</li></ul>
+          <ul class="sm muted mt-4"><li>Reuses the open grok.com tab — pin a dedicated tab if you want isolation from manual chats.</li><li>Default wait ceiling is 90s. Raise GROK_WAIT_CEILING_S for Expert or Heavy.</li><li>Selectors are Grok-UI-specific and will need updates after a redesign.</li><li>Do not retry on timeout from an orchestrator — SuperGrok rate limits punish re-submits.</li></ul>
         </div>
         <div>
           <h2 class="sec">Flags and env</h2>
-          <ul style="list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:0.5rem"><li class="card xs" style="padding:0.5rem 0.75rem">GROK_MODE=Auto|Fast|Expert|Heavy</li><li class="card xs" style="padding:0.5rem 0.75rem">GROK_WAIT_CEILING_S</li></ul>
+          <ul class="plain flaglist mt-4"><li class="card xs"><code>GROK_MODE=Auto|Fast|Expert|Heavy</code></li><li class="card xs"><code>GROK_WAIT_CEILING_S</code></li></ul>
         </div>
       </section>
-      <nav class="row" style="margin-top:3.5rem;border-top:1px solid var(--border);padding-top:2rem"><a class="btn ghost" href="puppeteer">The Puppeteer</a><a class="btn ghost" href="kimiraikkoner">The Kimi Räikkönen</a><a class="btn ghost" href="almanacker">The Almanacker</a></nav>
+      <nav class="row siblings" aria-label="Other adapters"><a class="btn ghost" href="puppeteer">The Puppeteer</a><a class="btn ghost" href="kimiraikkoner">The Kimi Räikkönen</a><a class="btn ghost" href="almanacker">The Almanacker</a></nav>
     </article></main>
   <footer class="bot">
     <div class="foot">
       <div>
-        <h2>Four for one Chrome.</h2>
+        <p class="motto">Four for one Chrome.</p>
         <p>Permanent burner profile. Loopback CDP. Live OAuth. Never the daily browser. Set in JetBrainsMonoNL Nerd Font Mono.</p>
       </div>
       <div class="flinks">
@@ -104,6 +105,5 @@
       </div>
     </div>
   </footer>
-  <script src="../assets/app.js"></script>
 </body>
 </html>
