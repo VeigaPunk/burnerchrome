@@ -1,0 +1,9 @@
+{
+  "root": true,
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-raw-characters": "error",
+    "prefer-native-element": ["error", { "exclude": ["region"] }],
+    "void-style": ["error", { "style": "selfclosing" }]
+  }
+}
